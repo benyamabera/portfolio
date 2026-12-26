@@ -1,0 +1,51 @@
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10; /* above the blob */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 28px clamp(24px, 6vw, 64px);
+}
+
+.name {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.list {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* On wide screens the links sit on the burgundy blob, so they turn white. */
+@media (min-width: 1000px) {
+  .link {
+    color: #fff;
+  }
+
+  /* The default burgundy focus outline would vanish on a burgundy background. */
+  .link:focus-visible {
+    outline-color: #fff;
+  }
+}

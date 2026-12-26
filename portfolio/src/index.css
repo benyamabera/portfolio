@@ -1,10 +1,55 @@
 /* Include padding and borders in an element's width, so sizes behave predictably. */
+/* The colours and fonts of the whole site live here, in one place.
+   Every CSS module can read these with var(--name). */
+:root {
+  --burgundy: #7f001f; /* close to the design; the exact shade is a guess */
+  --burgundy-dark: #5c0016;
+  --ink: #2b2b2e; /* headings */
+  --muted: #55555d; /* body text */
+  --bg: #faf8f9; /* page background, slightly warm */
+  --card: #ffffff;
+  --border: #e6e1e4;
+  --font-body: "Nunito", system-ui, sans-serif;
+  --font-heading: "Playfair Display", Georgia, serif;
+}
+
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth; /* nav links glide to their section */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   margin: 0;
-  font-family: Inter, system-ui, sans-serif;
-  color: #0f172a;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  line-height: 1.15;
+}
+
+a {
+  color: var(--burgundy);
+}
+
+/* A visible outline for keyboard users, in the brand colour. */
+:focus-visible {
+  outline: 3px solid var(--burgundy);
+  outline-offset: 3px;
 }
