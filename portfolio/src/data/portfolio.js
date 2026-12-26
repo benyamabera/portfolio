@@ -11,20 +11,20 @@ export const profile = {
   label: "Full-stack developer · Mechanical engineer",
   headline: "Hello, my name is Benyam Abera",
   summary:
-    "[One or two sentences: what you build, and how your engineering background shapes it.]",
+    "I build full-stack web applications and practical engineering solutions that solve real-world problems. With a background in mechanical engineering, I bring a problem-solving mindset, attention to detail, and a passion for turning ideas into functional products.",
   // Put your photo in the /public folder and set e.g. "/benyam.jpg".
   // While this is empty, the site shows your initials instead.
-  photo: "",
+  photo: "/profilePicture.png",
 };
 
 export const links = {
   email: "benyamabera14@gmail.com",
   github: "https://github.com/benyamabera",
-  linkedin: "https://www.linkedin.com/in/[username]",
+  linkedin: "https://www.linkedin.com/in/benyam-alemu-0077a036b",
 };
 export const about = {
   paragraphs: [
-    "[Two or three sentences about you: your background in mechanical engineering, and what led you to software.]",
+    "I'm a Mechanical Engineering student at Addis Ababa University with a growing passion for software development. My interest in software came from wanting to expand my ability to solve problems beyond traditional engineering, combining logical thinking and creativity to build practical solutions. I enjoy learning new technologies and developing applications that address real-world challenges.",
   ],
   skills: [
     { group: "Frontend", items: ["React", "JavaScript", "HTML", "CSS"] },
@@ -34,12 +34,14 @@ export const about = {
     },
     {
       group: "Data and AI",
-      items: ["MySQL", "Gemini API (embeddings and RAG)"],
+      items: ["MySQL", "Retrieval-Augmented Generation (RAG)"],
     },
-    { group: "Tools", items: ["Git and GitHub", "Postman"] },
+    { group: "Tools", items: ["Git and GitHub", "Postman", "VS Code"] },
     {
       group: "Engineering",
-      items: ["[Your engineering skills or software, e.g. CAD]"],
+      items: [
+        "SolidWorks, 3D CAD Modeling, Mechanical Design, Machine Design, Engineering Analysis",
+      ],
     },
   ],
 };
