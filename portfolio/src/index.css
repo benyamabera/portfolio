@@ -1,0 +1,10 @@
+/* Include padding and borders in an element's width, so sizes behave predictably. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  color: #0f172a;
+}
