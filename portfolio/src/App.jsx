@@ -1,16 +1,22 @@
-import { profile, projects } from "./data/portfolio";
+import Header from "./components/Header/Header";
+import Hero from "./components/Hero/Hero";
+import About from "./components/About/About";
+import Projects from "./components/Projects/Projects";
 
 function App() {
   return (
-    <div style={{ padding: "2rem" }}>
-      <h1>{profile.headline}</h1>
-      <p>{profile.label}</p>
-      <ul>
-        {projects.map((project) => (
-          <li key={project.id}>{project.title}</li>
-        ))}
-      </ul>
-    </div>
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <About />
+        <Projects />
+
+        <section id="contact" style={{ minHeight: "70vh", padding: "2rem" }}>
+          Contacts (coming next)
+        </section>
+      </main>
+    </>
   );
 }
 
