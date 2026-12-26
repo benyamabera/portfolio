@@ -18,11 +18,10 @@ export const profile = {
 };
 
 export const links = {
-  email: "[your@email.com]",
-  github: "https://github.com/[username]",
+  email: "benyamabera14@gmail.com",
+  github: "https://github.com/benyamabera",
   linkedin: "https://www.linkedin.com/in/[username]",
 };
-
 export const about = {
   paragraphs: [
     "[Two or three sentences about you: your background in mechanical engineering, and what led you to software.]",

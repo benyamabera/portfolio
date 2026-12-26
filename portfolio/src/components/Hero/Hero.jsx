@@ -19,12 +19,12 @@ function Hero() {
             Projects
           </a>
           <a
-            href={links.linkedin}
+            href={links.github}
             className={styles.secondary}
             target="_blank"
             rel="noopener noreferrer"
           >
-            LinkedIn
+            GitHub
           </a>
         </div>
       </div>
