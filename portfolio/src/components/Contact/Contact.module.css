@@ -1,0 +1,40 @@
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 72px clamp(24px, 6vw, 64px) 96px;
+}
+
+.title {
+  margin-bottom: 24px;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-wrap: anywhere; /* a long email or URL can't push the page sideways */
+}
+
+.label {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.item a {
+  font-weight: 600;
+}
+
+/* A placeholder is italic and not underlined, so it doesn't look like a link. */
+.placeholder {
+  font-style: italic;
+}
