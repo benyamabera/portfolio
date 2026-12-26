@@ -53,3 +53,20 @@ a {
   outline: 3px solid var(--burgundy);
   outline-offset: 3px;
 }
+/* Hidden above the screen until a keyboard user Tabs onto it. */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--burgundy);
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}

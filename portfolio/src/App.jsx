@@ -7,8 +7,11 @@ import Contact from "./components/Contact/Contact";
 function App() {
   return (
     <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <Header />
-      <main>
+      <main id="main">
         <Hero />
         <About />
         <Projects />
