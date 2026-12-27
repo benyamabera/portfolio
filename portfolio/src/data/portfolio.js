@@ -54,8 +54,8 @@ export const projects = [
       "A technical Q&A forum with Markdown answers, keyword and semantic search, an AI check on draft answers, and cited AI answers about uploaded PDFs.",
     tech: ["React", "Vite", "Node.js", "Express", "MySQL", "Gemini API"],
     role: "Built the full stack: React frontend, Express API, MySQL, Gemini integration.",
-    github: "[link to the forum repo]",
-    live: "",
+    github: "https://github.com/benyamabera/Evangadi_forum.git0",
+    live: "https://evangadi-forum.app.aletcloud.com",
   },
   {
     id: "netflix-clone",
