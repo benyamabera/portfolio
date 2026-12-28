@@ -71,7 +71,7 @@ export const projects = [
     id: "chatgpt-clone",
     title: "ChatGPT Clone",
     description:
-      "An AI chat app that answers questions using Google's Gemini and saves the conversation history in a database.  Built the full stack: React frontend, Express API, MySQL, Gemini integration.",
+      "An AI chat app that answers questions using Google's Gemini and saves the conversation history in a database.Built the full stack: React frontend, Express API, MySQL, Gemini integration.",
     tech: ["React · Vite · Node.js · Express · MySQL · Gemini API"],
     role: "",
     github: "https://github.com/benyamabera/Chatgpt_clone.git",
