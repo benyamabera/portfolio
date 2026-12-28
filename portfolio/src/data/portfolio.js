@@ -60,19 +60,22 @@ export const projects = [
   {
     id: "netflix-clone",
     title: "Netflix Clone",
-    description: "[One sentence: what your Netflix clone does.]",
-    tech: ["[Tech used]"],
+    description:
+      "A movie browsing app inspired by Netflix, showing titles and posters in category rows using live data from TMDB. Built the React frontend and connected it to the TMDB API. ",
+    tech: ["React · Vite · TMDB API · CSS · Vercel"],
     role: "",
-    github: "[link to the repo]",
-    live: "[link, or leave empty]",
+    github: "https://github.com/benyamabera/Neflix_clone.git",
+    live: "https://neflix-clone-ochre.vercel.app/",
   },
   {
     id: "chatgpt-clone",
     title: "ChatGPT Clone",
-    description: "[One sentence: what your ChatGPT clone does.]",
-    tech: ["[Tech used]"],
+    description:
+      "An AI chat app that answers questions using Google's Gemini and saves the conversation history in a database.  Built the full stack: React frontend, Express API, MySQL, Gemini integration.",
+    tech: ["React · Vite · Node.js · Express · MySQL · Gemini API"],
     role: "",
-    github: "[link to the repo]",
-    live: "[link, or leave empty]",
+    github: "https://github.com/benyamabera/Chatgpt_clone.git",
+    live: "https://chatgpt-clone.app.aletcloud.com/",
   },
 ];
+x;

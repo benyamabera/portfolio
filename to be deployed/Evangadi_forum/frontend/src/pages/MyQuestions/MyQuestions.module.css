@@ -1,0 +1,260 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---------- Header card ---------- */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--primary-dark);
+}
+
+.heading {
+  margin: 0 0 12px;
+  font-size: 32px;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  max-width: 640px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* Orange "+ New question" button (a Link styled like a button) */
+.newButton {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #f97316;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.newButton:hover {
+  background: #ea580c;
+}
+
+/* ---------- List card ---------- */
+.listCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden; /* keeps the rows' backgrounds inside the rounded corners */
+}
+
+.questionList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.questionItem {
+  position: relative;
+  border-left: 3px solid transparent;
+  transition:
+    border-left-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.questionItem::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background-color: #f97316;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.questionItem:hover,
+.questionItem:focus-within {
+  border-left-color: #f97316;
+}
+
+.questionItem:hover::before,
+.questionItem:focus-within::before {
+  opacity: 1;
+}
+
+.questionItem + .questionItem {
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Loading ---------- */
+.loading {
+  padding: 56px 32px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-secondary);
+  background: linear-gradient(var(--surface-container-low), var(--surface));
+}
+
+/* ---------- Empty and error boxes (centered inside the card) ---------- */
+.messageBox {
+  width: fit-content;
+  max-width: 450px;
+  margin: 32px auto;
+  padding: 48px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.empty {
+  background: var(--surface-container-low);
+  border: 1px dashed var(--border);
+  color: var(--text-primary);
+}
+
+.emptyLink {
+  color: #ea580c;
+  text-decoration: none;
+}
+
+.emptyLink:hover {
+  text-decoration: underline;
+}
+
+.error {
+  background: var(--error-light);
+  border: 1px solid var(--error);
+  color: var(--error);
+}
+
+.retryButton {
+  margin-top: 12px;
+  padding: 8px 14px;
+  border: 1px solid var(--error);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--error);
+  cursor: pointer;
+  font: inherit;
+}
+
+.retryButton:hover {
+  background: var(--error-light);
+}
+
+/* ---------- Responsive: stack the button under the text on small screens ---------- */
+@media (max-width: 700px) {
+  .page {
+    gap: 16px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 16px;
+  }
+
+  .heading {
+    font-size: 26px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .newButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .messageBox {
+    max-width: calc(100% - 24px);
+    margin: 16px auto;
+    padding: 28px 16px;
+  }
+
+  .loading {
+    padding: 40px 16px;
+  }
+
+  .pagination {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 0;
+    padding: 12px;
+  }
+
+  .pagination span {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: center;
+  }
+
+  .pagination button,
+  .pagination select {
+    width: 100%;
+  }
+}
+
+/* Pagination controls */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 16px;
+  flex-wrap: wrap;
+}
+
+.pagination button,
+.pagination select {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.pagination button:hover:not(:disabled) {
+  background-color: var(--surface-hover);
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}

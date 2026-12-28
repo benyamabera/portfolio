@@ -1,0 +1,75 @@
+import express from "express";
+import { authenticateUser } from "../../../middleware/authentication.js";
+import { uploadSinglePdf } from "../validations/rag.upload.config.js";
+import {
+  createDocumentController,
+  getDocumentFileController,
+  deleteDocumentController,
+  queryDocumentController,
+  getDocumentMetaController,
+  listDocumentsController,
+  searchInDocumentController,
+} from "../controller/rag.controller.js";
+
+import {
+  documentIdParamValidation,
+  searchDocumentValidation,
+  queryDocumentBodyValidation,
+} from "../validations/rag.validation.js";
+
+const router = express.Router();
+
+router.use(authenticateUser);
+
+// GET /api/rag/documents
+router.get("/documents", listDocumentsController);
+
+// POST /api/rag/documents
+// Order matters: auth first (so unauthenticated users never upload), then multer, then the controller
+router.post(
+  "/documents",
+  uploadSinglePdf,
+  createDocumentController,
+);
+
+/**
+* @route Get /api/rag/documents/:documentId
+* @desc Get RAG Document Metadata
+* @access Protected
+
+*/
+router.get(
+  "/documents/:documentId",
+  documentIdParamValidation,
+  getDocumentMetaController,
+);
+
+// GET /api/rag/documents/:documentId/search
+router.get(
+  "/documents/:documentId/search",
+  searchDocumentValidation,
+  searchInDocumentController,
+);
+
+// GET /api/rag/documents/:documentId/file
+router.get(
+  "/documents/:documentId/file",
+  documentIdParamValidation,
+  getDocumentFileController,
+);
+
+// DELETE /api/rag/documents/:documentId
+router.delete(
+  "/documents/:documentId",
+  documentIdParamValidation,
+  deleteDocumentController,
+);
+
+router.post(
+  "/documents/:documentId/query",
+  documentIdParamValidation,
+  queryDocumentBodyValidation,
+  queryDocumentController,
+);
+
+export default router;

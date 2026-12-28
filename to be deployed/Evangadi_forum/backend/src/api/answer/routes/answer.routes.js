@@ -1,0 +1,49 @@
+import express from "express";
+import {
+  createAnswerController,
+  voteOnAnswerController,
+} from "../controller/answer.controller.js";
+import {
+  createAnswerValidation,
+  deleteAnswerValidation,
+  voteValidation,
+} from "../validations/answer.validation.js";
+import {
+  deleteAnswerController,
+  updateAnswerController,
+} from "../controller/answer.edit.controller.js";
+import { updateAnswerValidation } from "../validations/answer.edit.validation.js";
+import { authenticateUser } from "../../../middleware/authentication.js";
+
+const router = express.Router();
+
+router.use(authenticateUser);
+
+// POST /api/answers
+router.post(
+  "/",
+  createAnswerValidation,
+  createAnswerController,
+);
+
+// PUT /api/answers/:id
+router.put(
+  "/:id",
+  updateAnswerValidation,
+  updateAnswerController,
+);
+
+router.delete(
+  "/:id",
+  deleteAnswerValidation,
+  deleteAnswerController,
+);
+
+// POST /api/answers/:answerId/vote
+router.post(
+  "/:answerId/vote",
+  voteValidation,
+  voteOnAnswerController,
+);
+
+export default router;
