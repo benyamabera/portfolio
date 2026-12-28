@@ -78,4 +78,3 @@ export const projects = [
     live: "https://chatgpt-clone.app.aletcloud.com/",
   },
 ];
-x;
